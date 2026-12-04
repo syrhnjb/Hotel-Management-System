@@ -103,6 +103,38 @@ public final class BookingService {
         return invoice;
     }
 
+    // <--- ADDED
+    public void cancelReservation(int roomNumber) {
+        Booking booking = bookingRepository.findAllOpen().stream()
+                .filter(b -> b.roomNumber() == roomNumber && b.isReserved())
+                .findFirst()
+                .orElseThrow(() -> new BookingNotFoundException(roomNumber));
+
+        booking.cancel();
+        bookingRepository.remove(booking.bookingId());
+    }
+
+    // <--- ADDED
+    public Booking extendStay(int roomNumber, LocalDate newCheckOutDate) {
+        Booking booking = bookingRepository.findAllOpen().stream()
+                .filter(b -> b.roomNumber() == roomNumber)
+                .findFirst()
+                .orElseThrow(() -> new BookingNotFoundException(roomNumber));
+
+        if (newCheckOutDate == null || !newCheckOutDate.isAfter(booking.checkOutDate())) {
+            throw new InvalidBookingException(
+                    "New check-out date must be after current check-out date " + booking.checkOutDate());
+        }
+
+        if (bookingRepository.hasOverlap(roomNumber, booking.checkOutDate(), newCheckOutDate)) {
+            throw new RoomNotAvailableException(roomNumber);
+        }
+
+        booking.extendStay(newCheckOutDate);
+        bookingRepository.save(booking);
+        return booking;
+    }
+
     public List<Booking> openBookings() {
         return bookingRepository.findAllOpen();
     }
