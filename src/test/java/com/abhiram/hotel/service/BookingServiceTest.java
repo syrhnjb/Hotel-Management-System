@@ -141,6 +141,16 @@ class BookingServiceTest {
     }
 
     @Test
+    void reservationWithCheckOutBeforeOrEqualToCheckInIsRejected() {
+        LocalDate today = LocalDate.now();
+
+        assertThrows(InvalidBookingException.class,
+                () -> bookingService.bookRoom(31, singleGuest(), today.plusDays(2), today.plusDays(2)));
+        assertThrows(InvalidBookingException.class,
+                () -> bookingService.bookRoom(31, singleGuest(), today.plusDays(3), today.plusDays(1)));
+    }
+    
+    @Test
     void reservationInThePastIsRejected() {
         LocalDate today = LocalDate.now();
 
