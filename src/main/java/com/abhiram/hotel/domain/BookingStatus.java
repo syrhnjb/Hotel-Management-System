@@ -6,5 +6,6 @@ package com.abhiram.hotel.domain;
 public enum BookingStatus {
     RESERVED,
     ACTIVE,
-    CHECKED_OUT
+    CHECKED_OUT,
+    CANCELLED
 }

@@ -25,7 +25,7 @@ public final class Booking {
     private final RoomType roomType;
     private final List<Guest> guests;
     private final LocalDate checkInDate;
-    private final LocalDate checkOutDate;
+    private  LocalDate checkOutDate;
     private final FoodOrder foodOrder = new FoodOrder();
     private BookingStatus status;
 
@@ -139,7 +139,29 @@ public final class Booking {
         if (status == BookingStatus.CHECKED_OUT) {
             throw new InvalidBookingException("Booking " + bookingId + " is already checked out");
         }
+        if (status == BookingStatus.CANCELLED) {                                             // <--- ADDED
+            throw new InvalidBookingException("Cannot check out a cancelled booking: " + bookingId); // <--- ADDED
+        }
         this.status = BookingStatus.CHECKED_OUT;
+    }
+
+    public void cancel() {
+        if (status != BookingStatus.RESERVED) {
+            throw new InvalidBookingException(
+                    "Only future reserved bookings can be cancelled (current status: " + status + ")");
+        }
+        this.status = BookingStatus.CANCELLED;
+    }
+
+    public void extendStay(LocalDate newCheckOutDate) {
+        if (!isOpen()) {
+            throw new InvalidBookingException("Cannot extend a booking with status: " + status);
+        }
+        if (newCheckOutDate == null || !newCheckOutDate.isAfter(this.checkOutDate)) {
+            throw new InvalidBookingException(
+                    "New check-out date must be after current check-out date " + this.checkOutDate);
+        }
+        this.checkOutDate = newCheckOutDate;
     }
 
     @Override

@@ -65,8 +65,10 @@ public final class HotelConsoleApp {
         io.println("3. Book a room");
         io.println("4. Order food");
         io.println("5. Checkout");
-        io.println("6. View booking history");
-        io.println("7. Exit");
+        io.println("6. View booking history");           
+        io.println("7. Cancel a reservation");   // <--- ADDED
+        io.println("8. Extend stay");            // <--- ADDED
+        io.println("9. Exit");
     }
 
     /** @return {@code false} if the user chose to exit. */
@@ -78,7 +80,9 @@ public final class HotelConsoleApp {
             case 4 -> orderFood();
             case 5 -> checkout();
             case 6 -> viewBookingHistory();
-            case 7 -> {
+            case 7 -> cancelReservation();
+            case 8 -> extendStay();
+            case 9 -> {
                 return false;
             }
             default -> io.println("Please choose an option between 1 and 7.");
@@ -182,6 +186,22 @@ public final class HotelConsoleApp {
         }
     }
 
+    // <--- ADDED
+    private void cancelReservation() {
+        int roomNumber = io.readInt("Room number: ");
+        bookingService.cancelReservation(roomNumber);
+        io.println("Reservation for room " + roomNumber + " cancelled.");
+    }
+
+    // <--- ADDED
+    private void extendStay() {
+        int roomNumber = io.readInt("Room number: ");
+        LocalDate newCheckOut = io.readDate("New check-out date (yyyy-mm-dd): ");
+        Booking updated = bookingService.extendStay(roomNumber, newCheckOut);
+        io.println("Stay extended. New check-out date: " + updated.checkOutDate()
+                + " (" + updated.nights() + " night(s) total).");
+    }
+    
     private void printInvoice(Invoice invoice) {
         io.println("\n******* Bill *******");
         io.println("Room " + invoice.roomNumber() + " (" + invoice.roomType() + ")");
