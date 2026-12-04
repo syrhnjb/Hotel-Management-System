@@ -3,7 +3,7 @@ package com.abhiram.hotel.domain;
 import com.abhiram.hotel.exception.ValidationException;
 import java.util.Objects;
 
-/** Immutable record of a single guest's identifying details for a booking. */
+/** Immutable value object representing a single guest's identifying details for a booking. */
 public final class Guest {
 
     private final String name;
@@ -32,6 +32,11 @@ public final class Guest {
 
     public String gender() {
         return gender;
+    }
+
+    /** Returns a formatted summary of the guest (e.g., "Aisyah (Female)"). */
+    public String formattedSummary() {
+        return name + " (" + gender + ")";
     }
 
     @Override

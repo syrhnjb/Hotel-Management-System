@@ -30,6 +30,7 @@ public final class Money implements Comparable<Money> {
     }
 
     public Money add(Money other) {
+        Objects.requireNonNull(other, "other must not be null");
         return new Money(this.amount.add(other.amount));
     }
 
@@ -46,6 +47,7 @@ public final class Money implements Comparable<Money> {
 
     @Override
     public int compareTo(Money other) {
+        Objects.requireNonNull(other, "other must not be null");
         return this.amount.compareTo(other.amount);
     }
 
