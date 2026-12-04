@@ -46,4 +46,11 @@ public final class InMemoryRoomRepository implements RoomRepository {
     public List<Room> findAll() {
         return Collections.unmodifiableList(new ArrayList<>(roomsByNumber.values()));
     }
-}
+
+// Added for Task 2 : returns the total number of rooms in repository
+    public int countTotalRooms() {
+        return findAll().size();
+      }
+
+    }
+
