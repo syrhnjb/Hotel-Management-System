@@ -1,9 +1,14 @@
 package com.abhiram.hotel.service;
 
+import java.time.LocalDate;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import com.abhiram.hotel.domain.Booking;
 import com.abhiram.hotel.domain.ContactNumber;
@@ -21,10 +26,6 @@ import com.abhiram.hotel.repository.InMemoryInvoiceHistoryRepository;
 import com.abhiram.hotel.repository.InMemoryRoomRepository;
 import com.abhiram.hotel.repository.InvoiceHistoryRepository;
 import com.abhiram.hotel.repository.RoomRepository;
-import java.time.LocalDate;
-import java.util.List;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 
 class BookingServiceTest {
 
@@ -189,6 +190,16 @@ class BookingServiceTest {
         assertFalse(bookingService.isAvailable(31, today.plusDays(1), today.plusDays(2)));
         assertTrue(bookingService.isAvailable(31, today.plusDays(2), today.plusDays(3)));
     }
+
+
+    @Test
+    void checkingAvailabilityOfNonExistentRoomThrows() {
+        LocalDate today = LocalDate.now();
+
+        assertThrows(RoomNotFoundException.class,
+            () -> bookingService.isAvailable(999, today, today.plusDays(1)));
+    }
+
 
     // --- booking history ---
 

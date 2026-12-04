@@ -1,5 +1,8 @@
 package com.abhiram.hotel.service;
 
+import java.time.LocalDate;
+import java.util.List;
+
 import com.abhiram.hotel.domain.Booking;
 import com.abhiram.hotel.domain.Guest;
 import com.abhiram.hotel.domain.Invoice;
@@ -12,8 +15,6 @@ import com.abhiram.hotel.exception.RoomNotFoundException;
 import com.abhiram.hotel.repository.BookingRepository;
 import com.abhiram.hotel.repository.InvoiceHistoryRepository;
 import com.abhiram.hotel.repository.RoomRepository;
-import java.time.LocalDate;
-import java.util.List;
 
 /**
  * Orchestrates the booking lifecycle: creating a reservation (which atomically marks the room
@@ -112,9 +113,14 @@ public final class BookingService {
     }
 
     /** Whether {@code roomNumber} has no open booking overlapping {@code [checkInDate, checkOutDate)}. */
+    
     public boolean isAvailable(int roomNumber, LocalDate checkInDate, LocalDate checkOutDate) {
+        roomRepository.findByRoomNumber(roomNumber)
+            .orElseThrow(() -> new RoomNotFoundException(roomNumber));
+
         return !bookingRepository.hasOverlap(roomNumber, checkInDate, checkOutDate);
     }
+
 
     public List<Room> availableRoomsOfType(RoomType type, LocalDate checkInDate, LocalDate checkOutDate) {
         return roomRepository.findByType(type).stream()
