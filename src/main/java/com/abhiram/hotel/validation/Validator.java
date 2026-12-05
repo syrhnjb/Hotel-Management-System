@@ -26,6 +26,11 @@ public final class Validator {
     }
 
     public static void requireInRange(int value, int min, int max, String fieldName) {
+        if (min > max) {
+            throw new IllegalArgumentException(
+                "Minimum value cannot be greater than maximum value");
+        }
+        
         if (value < min || value > max) {
             throw new ValidationException(
                     fieldName + " must be between " + min + " and " + max + ", got: " + value);
